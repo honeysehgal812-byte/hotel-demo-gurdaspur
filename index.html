@@ -43,7 +43,7 @@ h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;font-weight:600;line-heig
 :focus-visible{outline:2px solid var(--champ2);outline-offset:2px}
 
 /* liquid crystal glass */
-.glass{background:linear-gradient(145deg,rgba(246,240,226,.13),rgba(246,240,226,.04) 45%,rgba(201,169,106,.09));border:1px solid var(--glass-brd);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(201,169,106,.12),var(--shadow)}
+.glass{background:radial-gradient(560px circle at var(--mx,50%) var(--my,-10%),rgba(255,255,255,.16),transparent 42%),linear-gradient(145deg,rgba(246,240,226,.13),rgba(246,240,226,.04) 45%,rgba(201,169,106,.09));border:1px solid var(--glass-brd);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(201,169,106,.12),var(--shadow)}
 .glass-ivory{background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(246,240,226,.45));border:1px solid rgba(201,169,106,.45);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 1px 0 #fff,0 18px 44px rgba(18,41,77,.16)}
 
 /* progress + nav */
@@ -354,8 +354,93 @@ footer a:hover{color:var(--champ2)}
 @media(min-width:900px){#toast{bottom:30px}}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- smoothness + liquid crystal upgrade ---------- */
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--champ),#8a6d3b);border-radius:99px;border:2px solid var(--navy)}
+#preloader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 38%,var(--navy3),var(--navy) 70%);animation:preHide .7s var(--ease) .55s forwards;pointer-events:none}
+#preloader .mono{width:76px;height:92px;font-size:2.5rem;animation:prePulse 1.1s var(--ease) infinite alternate}
+@keyframes prePulse{from{transform:scale(.96);opacity:.75}to{transform:scale(1.04);opacity:1}}
+@keyframes preHide{to{opacity:0;visibility:hidden}}
+.orb{position:absolute;border-radius:50%;filter:blur(52px);pointer-events:none;z-index:1;opacity:.55;will-change:transform}
+.orb-a{width:420px;height:420px;left:-120px;top:16%;background:radial-gradient(circle,rgba(201,169,106,.5),transparent 68%);animation:drift 14s ease-in-out infinite alternate}
+.orb-b{width:360px;height:360px;right:-100px;top:42%;background:radial-gradient(circle,rgba(64,110,190,.55),transparent 68%);animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(56px,-42px) scale(1.12)}}
+.hero-bg{animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{background-size:cover}to{filter:saturate(1.12) brightness(1.05)}}
+.hero h1 em,.sec-title em{background:linear-gradient(100deg,var(--champ) 15%,#fff3d6 42%,var(--champ2) 58%,var(--champ) 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shimmer 6s ease-in-out infinite}
+.ivory-sec .sec-title em{background:linear-gradient(100deg,#8a6d3b 15%,#d9b878 45%,#a07f42 65%,#8a6d3b 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.chip{animation:floaty 5.5s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:.7s}.chip:nth-child(3){animation-delay:1.4s}.chip:nth-child(4){animation-delay:2.1s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.navlinks a.active{color:#fff}.navlinks a.active::after{width:100%}
+.room,.offer,.pack,.am{transform-style:preserve-3d;will-change:transform}
+.room-img{cursor:pointer}
+.room-img::before{content:"View room →";position:absolute;z-index:2;right:14px;top:14px;padding:7px 14px;border-radius:999px;font-size:.8rem;color:#fff;background:rgba(8,20,38,.55);border:1px solid var(--glass-brd);backdrop-filter:blur(10px);opacity:0;transform:translateY(-6px);transition:all .4s var(--ease)}
+.room:hover .room-img::before{opacity:1;transform:none}
+.compare-btn{width:100%;margin-top:10px}
+.compare-btn.on{background:linear-gradient(135deg,rgba(201,169,106,.4),rgba(201,169,106,.14));color:#fff;border-color:var(--champ)}
+#compareTray{position:fixed;left:12px;right:12px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:108;border-radius:999px;padding:8px 8px 8px 20px;display:none;align-items:center;gap:12px}
+#compareTray.show{display:flex;animation:trayIn .5s var(--ease)}
+@keyframes trayIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+#compareTray span{flex:1;font-size:.92rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:900px){#compareTray{left:auto;right:24px;bottom:24px;min-width:430px}}
+.cmp-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem;margin-top:14px}
+.cmp-table th,.cmp-table td{padding:10px 8px;border-bottom:1px dotted var(--champ-dim);text-align:left;vertical-align:top;word-break:break-word}
+.cmp-table th{font-family:"Cormorant Garamond",serif;font-size:1.08rem;color:var(--champ2)}
+.cmp-table td:first-child{color:var(--mut2);width:24%}
+.ticker{overflow:hidden;border-block:1px solid var(--glass-brd);background:linear-gradient(90deg,rgba(201,169,106,.14),rgba(246,240,226,.05),rgba(201,169,106,.14));padding:13px 0}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{padding:0 26px;white-space:nowrap;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--champ2)}
+.ticker b{color:#fff;font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+.cal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(min-width:820px){.cal-grid{grid-template-columns:repeat(7,1fr)}}
+.cal-day{border:1px solid var(--glass-brd);background:linear-gradient(160deg,rgba(246,240,226,.09),rgba(246,240,226,.03));border-radius:18px;padding:13px 6px;text-align:center;color:var(--mut);transition:all .35s var(--ease)}
+.cal-day:hover{transform:translateY(-4px);border-color:var(--champ)}
+.cal-day small{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--champ2)}
+.cal-day b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.65rem;color:#fff;line-height:1.15}
+.cal-day .pr{font-size:.82rem;color:#fff}
+.cal-day .st{display:block;font-size:.72rem;margin-top:3px;color:var(--ok)}
+.cal-day.few .st{color:var(--champ2)}
+.cal-day.out{opacity:.45}.cal-day.out .st{color:var(--bad)}
+.cal-day.sel{border-color:var(--champ);background:linear-gradient(160deg,rgba(201,169,106,.38),rgba(201,169,106,.1));box-shadow:0 14px 30px rgba(201,169,106,.25)}
+.packs{display:grid;gap:18px}
+@media(min-width:860px){.packs{grid-template-columns:repeat(3,1fr)}}
+.pack{border-radius:26px;padding:26px;position:relative;overflow:hidden;transition:transform .45s var(--ease)}
+.pack:hover{transform:translateY(-6px)}
+.pack .tagline{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--champ2)}
+.pack h3{font-size:1.75rem;margin:7px 0 4px}
+.pack .price{font-family:"Cormorant Garamond",serif;font-size:2.3rem;color:#fff;line-height:1.1}
+.pack .price span{font-size:.95rem;color:var(--mut);font-family:"Jost",sans-serif}
+.pack ul{list-style:none;margin:15px 0 20px}
+.pack li{padding:6px 0 6px 26px;position:relative;color:var(--mut);font-size:.94rem;border-bottom:1px dotted rgba(201,169,106,.22)}
+.pack li::before{content:"◆";position:absolute;left:2px;color:var(--champ);font-size:.65rem;top:12px}
+.pack .row{display:flex;gap:9px}.pack .row .btn{flex:1;padding-inline:10px}
+.direct{margin-top:26px;border-radius:26px;padding:24px}
+.direct h3{font-size:1.6rem;text-align:center;margin-bottom:16px}
+.direct-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;padding:11px 4px;border-bottom:1px dotted var(--champ-dim);font-size:.92rem;align-items:center}
+.direct-row.head{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--champ2);border-bottom:1px solid var(--champ-dim)}
+.direct-row .yes{color:var(--ok)}.direct-row .no{color:var(--mut2)}
+#toTop{position:fixed;left:14px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:104;width:50px;height:50px;border-radius:50%;color:var(--champ2);font-size:1.25rem;display:none}
+#toTop.show{display:block;animation:trayIn .45s var(--ease)}
+@media(min-width:900px){#toTop{bottom:24px;left:24px}}
+.dish{animation:dishIn .55s var(--ease) both}
+@keyframes dishIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.gitem.pop{animation:galIn .6s var(--ease) both}
+@keyframes galIn{from{opacity:.25;transform:scale(.96)}to{opacity:1;transform:none}}
+.lb-img-wrap img{transition:opacity .35s var(--ease)}
+.qa .ans p{opacity:0;transform:translateY(-6px);transition:all .45s var(--ease)}
+.qa.open .ans p{opacity:1;transform:none}
+.modal.open .modal-box{animation:pop .5s cubic-bezier(.2,1.25,.36,1)}
+.drawer{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+input[type=range]{cursor:pointer}
+.field input,.field select{transition:border-color .3s,box-shadow .3s,transform .3s}
+.field input:focus,.field select:focus{transform:translateY(-1px)}
+
 /* reveal */
-.rv{transform:translateY(16px);transition:transform .9s var(--ease)}
+.rv{transform:translateY(26px) scale(.985);transition:transform 1s var(--ease)}
 .rv.in{transform:none}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -364,6 +449,7 @@ footer a:hover{color:var(--champ2)}
 </style>
 </head>
 <body>
+<div id="preloader" aria-hidden="true"><span class="mono">D</span></div>
 <div id="progress"></div>
 
 <nav id="nav">
@@ -374,7 +460,7 @@ footer a:hover{color:var(--champ2)}
     </a>
     <div class="navlinks">
       <a href="#rooms">Rooms</a><a href="#banquet">Banquet</a><a href="#restaurant">Restaurant</a>
-      <a href="#offers">Offers</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+      <a href="#offers">Offers</a><a href="#packages">Packages</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
       <a class="btn btn-ghost btn-sm hide-m" href="tel:+919876625388">Call 98766 25388</a>
@@ -385,6 +471,8 @@ footer a:hover{color:var(--champ2)}
 
 <header class="hero" id="top">
   <div class="hero-bg" id="heroBg"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="stars" aria-label="Rated 4.8 out of 5">★★★★★&nbsp; 4.8 · 612 guest reviews</div>
     <h1>Stay Royal in<br><em>Gurdaspur</em></h1>
@@ -459,7 +547,24 @@ footer a:hover{color:var(--champ2)}
   </div>
 </header>
 
+<div class="ticker" aria-label="Hotel highlights">
+  <div class="ticker-track" id="tickerTrack">
+    <span><b>DIRECT10</b> · 10% off direct booking</span><span>Free parking</span><span>Banquet up to <b>800 guests</b></span><span>Breakfast buffet 7–10:30 AM</span><span><b>4.8 ★</b> · 612 guest reviews</span><span>Free cancellation up to 48 hrs</span><span>Pay at hotel · No advance</span><span>24×7 front desk</span>
+  </div>
+</div>
+
 <main>
+<!-- PRICE CALENDAR -->
+<section id="dates" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="kicker rv">Best rate, every day</p>
+    <h2 class="sec-title rv">Pick Your <em>Dates</em></h2>
+    <div class="orn rv"><i></i></div>
+    <p class="sec-sub rv">Next 14 days at a glance — tap a date and it fills your booking above. Weekday stays are the sweetest deal.</p>
+    <div class="cal-grid rv" id="calGrid"></div>
+  </div>
+</section>
+
 <!-- ROOMS -->
 <section id="rooms">
   <div class="wrap">
@@ -499,6 +604,12 @@ footer a:hover{color:var(--champ2)}
     <div class="calc glass rv">
       <div class="calc-grid">
         <div>
+          <div class="grid-book" style="margin-bottom:14px">
+            <div class="field"><label for="bDate">Event date</label><input type="date" id="bDate"></div>
+            <div class="field"><label for="bEvent">Celebration</label>
+              <select id="bEvent"><option>Wedding</option><option>Reception</option><option>Ring Ceremony / Shagun</option><option>Birthday / Anniversary</option><option>Corporate Conference</option></select>
+            </div>
+          </div>
           <div class="field">
             <label for="bGuests">Expected guests · <b id="bGuestsVal" style="color:#fff">300</b></label>
             <input type="range" id="bGuests" min="50" max="800" step="10" value="300">
@@ -506,6 +617,8 @@ footer a:hover{color:var(--champ2)}
           <div class="pkg-row" id="pkgRow"></div>
           <p class="plan-note" id="pkgNote"></p>
           <div class="addons" id="bAddons"></div>
+          <p class="plan-note" style="margin-top:16px">Also plan with us — tap what you need:</p>
+          <div class="addons" id="bExtras" style="margin-top:9px"></div>
         </div>
         <div class="calc-out">
           <h3 class="serif" style="font-size:1.5rem;margin-bottom:8px">Your estimate</h3>
@@ -571,6 +684,47 @@ footer a:hover{color:var(--champ2)}
         <p>Book the banquet for 300+ guests and get the Royal Suite free for the wedding night.</p>
         <div class="code-row"><span class="code">SHAADI</span><button class="btn btn-ghost btn-sm" data-copy="SHAADI" type="button">Copy code</button></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker rv">Curated stays</p>
+    <h2 class="sec-title rv">Stay <em>Packages</em></h2>
+    <div class="orn rv"><i></i></div>
+    <p class="sec-sub rv">One tap sets up your booking with the right room, plan and extras — then just pick your dates.</p>
+    <div class="packs">
+      <article class="pack glass rv">
+        <p class="tagline">For couples</p><h3>Royal Honeymoon</h3>
+        <div class="price">₹11,999 <span>/ night, all-in</span></div>
+        <ul><li>Royal Darbar Suite with jacuzzi</li><li>Flower &amp; cake décor on arrival</li><li>Buffet breakfast for two (CP)</li><li>Late checkout till 3 PM free</li><li>Candle-light dinner setup*</li></ul>
+        <div class="row"><button class="btn btn-gold" type="button" data-pack="honeymoon">Set up booking</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/919876625388?text=Hello%20Darbar%20Palace%20Hotel%2C%20I%20want%20the%20Royal%20Honeymoon%20package.">WhatsApp</a></div>
+      </article>
+      <article class="pack glass rv">
+        <p class="tagline">For families</p><h3>Family Weekend</h3>
+        <div class="price">₹8,499 <span>/ 2 nights, all-in</span></div>
+        <ul><li>Family Residence, sleeps 4</li><li>Kids under 12 stay &amp; eat free*</li><li>Buffet breakfast both mornings</li><li>Pool &amp; lawns access</li><li>Free parking + station pickup</li></ul>
+        <div class="row"><button class="btn btn-gold" type="button" data-pack="family">Set up booking</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/919876625388?text=Hello%20Darbar%20Palace%20Hotel%2C%20I%20want%20the%20Family%20Weekend%20package.">WhatsApp</a></div>
+      </article>
+      <article class="pack glass rv">
+        <p class="tagline">For work trips</p><h3>Business Stay</h3>
+        <div class="price">₹3,199 <span>/ night, all-in</span></div>
+        <ul><li>Deluxe King with work desk</li><li>High-speed Wi-Fi + printing help</li><li>Early breakfast from 6:30 AM</li><li>Express check-in &amp; GST invoice</li><li>Station pickup on request</li></ul>
+        <div class="row"><button class="btn btn-gold" type="button" data-pack="business">Set up booking</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/919876625388?text=Hello%20Darbar%20Palace%20Hotel%2C%20I%20want%20the%20Business%20Stay%20package.">WhatsApp</a></div>
+      </article>
+    </div>
+    <p class="plan-note rv" style="text-align:center;margin-top:16px">*Package inclusions confirmed on call/WhatsApp for your dates. Final total always shown in the booking bar before you confirm.</p>
+
+    <div class="direct glass rv">
+      <h3>Why book <em class="serif" style="color:var(--champ2)">direct</em> with us?</h3>
+      <div class="direct-row head"><span></span><span>Direct booking</span><span>Travel portals</span></div>
+      <div class="direct-row"><span>Room tariff</span><span class="yes">10% off with DIRECT10</span><span class="no">Full price + fees</span></div>
+      <div class="direct-row"><span>Cancellation</span><span class="yes">Free up to 48 hrs</span><span class="no">Portal policy applies</span></div>
+      <div class="direct-row"><span>Breakfast &amp; upgrades</span><span class="yes">Priority, subject to availability</span><span class="no">Rarely included</span></div>
+      <div class="direct-row"><span>Late checkout</span><span class="yes">Ask us — often free</span><span class="no">Charged by the hour</span></div>
+      <div class="direct-row" style="border-bottom:none"><span>Support</span><span class="yes">Hotel team, 24×7</span><span class="no">Call-centre queue</span></div>
     </div>
   </div>
 </section>
@@ -691,6 +845,13 @@ footer a:hover{color:var(--champ2)}
   <a class="sb-book" href="#book">Book Now</a>
 </div>
 
+<div id="compareTray" class="glass" role="region" aria-label="Room comparison">
+  <span id="compareNames"></span>
+  <button class="btn btn-ghost btn-sm" id="compareClear" type="button">Clear</button>
+  <button class="btn btn-gold btn-sm" id="compareGo" type="button">Compare</button>
+</div>
+<button id="toTop" class="glass" type="button" aria-label="Back to top">↑</button>
+
 <button class="owner-fab glass" id="ownerFab" type="button">Owner Panel</button>
 
 <!-- OWNER DRAWER -->
@@ -759,7 +920,6 @@ addEventListener("scroll",function(){
   var y=scrollY;nav.classList.toggle("scrolled",y>40);
   var h=document.documentElement.scrollHeight-innerHeight;
   $("progress").style.width=(h>0?(y/h*100):0)+"%";
-  if(y<innerHeight)$("heroBg").style.transform="translateY("+(y*.28)+"px) scale(1.04)";
 },{passive:true});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
@@ -910,7 +1070,7 @@ var BADD=[
  {id:"photo",name:"Photo + cinematic film",price:35000},
  {id:"flowers",name:"Fresh flower entry",price:18000}
 ];
-var bState={pkg:"gold",addons:{}};
+var bState={pkg:"gold",addons:{},extraNames:[]};
 var pkgRow=$("pkgRow");
 PKGS.forEach(function(p){
   var b=document.createElement("button");b.type="button";b.className="pkg"+(p.id==="gold"?" on":"");
@@ -940,8 +1100,12 @@ function bCalc(){
     "<div class='line'><span>GST 18%</span><b>"+fmt(gst)+"</b></div>"+
     "<div class='line grand'><span>Estimated total</span><b>"+fmt(total)+"</b></div>"+
     "<p class='plan-note'>≈ "+fmt(total/g)+" per guest, all-inclusive.</p>";
-  var msg="Hello Darbar Palace Hotel, I want to enquire about the banquet hall:\n• Guests: "+g+"\n• Package: "+p.name+" ("+fmt(p.plate)+"/plate)"+
+  var bd=$("bDate"),be=$("bEvent");
+  var msg="Hello Darbar Palace Hotel, I want to enquire about the banquet hall:"+
+    (be?"\n• Celebration: "+be.value:"")+(bd&&bd.value?"\n• Date: "+fmtDate(bd.value):"")+
+    "\n• Guests: "+g+"\n• Package: "+p.name+" ("+fmt(p.plate)+"/plate)"+
     (names.length?"\n• Add-ons: "+names.join(", "):"")+
+    (bState.extraNames.length?"\n• Also need: "+bState.extraNames.join(", "):"")+
     "\n• Estimated total incl. GST: "+fmt(total)+"\nPlease check date availability.";
   $("waBanquet").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 }
@@ -978,8 +1142,8 @@ Object.keys(MENU).forEach(function(k){
   tabs.appendChild(b);first=false;
 });
 function renderMenu(k){
-  $("menuList").innerHTML=MENU[k].map(function(d){
-    return "<div class='dish'><div><b><span class='vegdot"+(d[3]?"":" nv")+"'></span>"+d[0]+"</b><small>"+d[1]+"</small></div><span class='dots'></span><span class='pr'>"+fmt(d[2])+"</span></div>";
+  $("menuList").innerHTML=MENU[k].map(function(d,i){
+    return "<div class='dish' style='animation-delay:"+(i*55)+"ms'><div><b><span class='vegdot"+(d[3]?"":" nv")+"'></span>"+d[0]+"</b><small>"+d[1]+"</small></div><span class='dots'></span><span class='pr'>"+fmt(d[2])+"</span></div>";
   }).join("")+"<p style='color:#7a8499;font-size:.85rem;margin-top:10px'>Prices exclusive of GST. Jain &amp; no onion-garlic preparations available on request.</p>";
 }
 renderMenu("Breakfast Buffet");
@@ -1167,6 +1331,199 @@ function renderOwner(){
     $("bkList").appendChild(el);
   });
 }
+
+/* ---------- smoothness + new features ---------- */
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer=matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ticker loop */
+(function(){var t=$("tickerTrack");t.innerHTML+=t.innerHTML})();
+
+/* reveal stagger */
+document.querySelectorAll(".rv").forEach(function(el){
+  var sibs=Array.prototype.filter.call(el.parentElement.children,function(c){return c.classList&&c.classList.contains("rv")});
+  var i=sibs.indexOf(el);if(i>0)el.style.transitionDelay=Math.min(i*90,360)+"ms";
+});
+
+/* buttery hero parallax (lerped) */
+if(!reduced){
+  var heroCur=0;
+  (function loop(){
+    heroCur+=(scrollY-heroCur)*.075;
+    if(heroCur<innerHeight*1.2)$("heroBg").style.transform="translateY("+(heroCur*.26)+"px) scale(1.05)";
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* liquid-crystal specular highlight following the pointer */
+if(finePointer){
+  var specTick=false,specEl=null,specX=0,specY=0;
+  document.addEventListener("pointermove",function(e){
+    specEl=e.target.closest?e.target.closest(".glass"):null;specX=e.clientX;specY=e.clientY;
+    if(specEl&&!specTick){specTick=true;requestAnimationFrame(function(){
+      specTick=false;if(!specEl)return;var r=specEl.getBoundingClientRect();
+      specEl.style.setProperty("--mx",((specX-r.left)/r.width*100)+"%");
+      specEl.style.setProperty("--my",((specY-r.top)/r.height*100)+"%");
+    })}
+  },{passive:true});
+  /* gentle 3D tilt on cards */
+  document.querySelectorAll(".room,.offer,.pack,.am").forEach(function(card){
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      var rx=((e.clientY-r.top)/r.height-.5)*-5,ry=((e.clientX-r.left)/r.width-.5)*6;
+      card.style.transform="perspective(900px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-5px)";
+    });
+    card.addEventListener("pointerleave",function(){card.style.transform=""});
+  });
+}
+
+/* scrollspy + back to top */
+var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)document.querySelectorAll(".navlinks a").forEach(function(a){
+    a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id)});
+})},{rootMargin:"-38% 0px -55% 0px"});
+["rooms","banquet","restaurant","offers","packages","gallery","reviews","faq"].forEach(function(id){var s=$(id);if(s)spy.observe(s)});
+addEventListener("scroll",function(){$("toTop").classList.toggle("show",scrollY>700)},{passive:true});
+$("toTop").onclick=function(){scrollTo({top:0,behavior:reduced?"auto":"smooth"})};
+
+/* swipe: reviews + lightbox */
+function addSwipe(el,onL,onR){var x0=null;
+  el.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+  el.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>45)(dx<0?onL:onR)();x0=null},{passive:true});
+}
+addSwipe($("revCard"),function(){goRev(revIdx+1);restartRev()},function(){goRev(revIdx-1);restartRev()});
+addSwipe($("lightbox"),function(){$("lbNext").click()},function(){$("lbPrev").click()});
+
+/* gallery filter pop */
+$("galFilters").addEventListener("click",function(){
+  setTimeout(function(){galGrid.querySelectorAll(".gitem:not(.hide)").forEach(function(el,i){
+    el.classList.remove("pop");void el.offsetWidth;el.style.animationDelay=(i*45)+"ms";el.classList.add("pop")})},10);
+});
+
+/* price calendar — next 14 days */
+(function(){
+  var grid=$("calGrid"),base=ROOMS[0].ep;
+  for(var i=0;i<14;i++){
+    (function(i){
+      var d=new Date(today.getTime()+(i+1)*864e5),day=d.getDay();
+      var price=base+((day===5||day===6)?400:(day===0?200:0));
+      var seed=d.getDate()+d.getMonth()*3;
+      var out=seed%11===0,few=!out&&seed%4===0;
+      var b=document.createElement("button");b.type="button";
+      b.className="cal-day"+(out?" out":few?" few":"");
+      b.innerHTML="<small>"+d.toLocaleDateString("en-IN",{weekday:"short"})+" · "+d.toLocaleDateString("en-IN",{month:"short"})+"</small><b>"+d.getDate()+"</b>"+
+        "<span class='pr'>from "+fmt(price)+"</span><span class='st'>"+(out?"Sold out":few?"Few rooms left":"Available")+"</span>";
+      b.onclick=function(){
+        if(out){toast("Sold out on "+fmtDate(iso(d))+" — try a nearby date.");return}
+        grid.querySelectorAll(".cal-day").forEach(function(x){x.classList.remove("sel")});
+        b.classList.add("sel");
+        ci.value=iso(d);var nxt=new Date(d.getTime()+864e5);co.min=iso(nxt);co.value=iso(nxt);calc();
+        document.getElementById("book").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+        toast("Check-in set to "+fmtDate(iso(d))+" — rooms from "+fmt(price)+".");
+      };
+      grid.appendChild(b);
+    })(i);
+  }
+})();
+
+/* room detail modal + compare */
+var compareSet=[];
+function refreshCompare(){
+  var tray=$("compareTray");
+  tray.classList.toggle("show",compareSet.length>0);
+  $("compareNames").textContent=compareSet.map(function(r){return r.name}).join("  ·  ");
+  document.querySelectorAll(".compare-btn").forEach(function(b){
+    var on=compareSet.some(function(r){return r.id===b.dataset.room});
+    b.classList.toggle("on",on);b.textContent=on?"✓ Added to compare":"＋ Compare this room";
+  });
+}
+ROOMS.forEach(function(r){
+  var card=$("card-"+r.id);if(!card)return;
+  var imgBox=card.querySelector(".room-img");
+  imgBox.setAttribute("role","button");imgBox.setAttribute("tabindex","0");
+  imgBox.setAttribute("aria-label","View "+r.name+" details");
+  function openRoom(){
+    openModal("<img src='"+r.img+"' alt='"+r.name+"' style='width:100%;height:250px;object-fit:cover;border-radius:18px;margin-bottom:18px'>"+
+      "<h3>"+r.name+"</h3><p>"+r.size+" · "+r.bed+" · Sleeps "+r.cap+" · Free Wi-Fi, rain shower, 24×7 room service.</p>"+
+      "<div class='room-feats'>"+r.feats.map(function(f){return "<span>"+f+"</span>"}).join("")+"</div>"+
+      "<div class='line'><span>EP · Room only</span><b>"+fmt(r.ep)+" / night + GST</b></div>"+
+      "<div class='line'><span>CP · With buffet breakfast</span><b>"+fmt(r.cp)+" / night + GST</b></div>"+
+      "<button class='btn btn-gold' id='modalSelectRoom' type='button' style='width:100%;margin-top:16px'>Select this room</button>");
+    $("modalSelectRoom").onclick=function(){
+      if(state.soldOut[r.id]){toast(r.name+" is sold out for now.");return}
+      sel.value=r.id;calc();closeModal();
+      document.getElementById("book").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+      toast(r.name+" selected — pick your dates above.");
+    };
+  }
+  imgBox.onclick=openRoom;
+  imgBox.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openRoom()}});
+  var cb=document.createElement("button");cb.type="button";cb.className="btn btn-ghost compare-btn";
+  cb.dataset.room=r.id;cb.textContent="＋ Compare this room";
+  cb.onclick=function(){
+    var idx=compareSet.findIndex(function(x){return x.id===r.id});
+    if(idx>=0)compareSet.splice(idx,1);
+    else if(compareSet.length>=3){toast("Compare up to 3 rooms — remove one first.");return}
+    else compareSet.push(r);
+    refreshCompare();
+  };
+  card.querySelector(".room-body").appendChild(cb);
+});
+$("compareClear").onclick=function(){compareSet=[];refreshCompare()};
+$("compareGo").onclick=function(){
+  if(compareSet.length<2){toast("Add at least 2 rooms to compare.");return}
+  function row(label,fn){return "<tr><td>"+label+"</td>"+compareSet.map(function(r){return "<td>"+fn(r)+"</td>"}).join("")+"</tr>"}
+  openModal("<h3>Compare rooms</h3><p>Side by side, before you decide.</p>"+
+    "<table class='cmp-table'><tr><th></th>"+compareSet.map(function(r){return "<th>"+r.name+"</th>"}).join("")+"</tr>"+
+    row("EP · Room only",function(r){return "<b style='color:#fff'>"+fmt(r.ep)+"</b> / night"})+
+    row("CP · With breakfast",function(r){return "<b style='color:#fff'>"+fmt(r.cp)+"</b> / night"})+
+    row("Size",function(r){return r.size})+
+    row("Bed",function(r){return r.bed})+
+    row("Sleeps",function(r){return r.cap+" guests"})+
+    row("Highlights",function(r){return r.feats.slice(0,3).join(", ")})+
+    "</table><p style='margin-top:14px'>Tap a room photo for full details, or select it straight from its card.</p>");
+};
+
+/* stay packages → set up the booking bar */
+var PACKS={
+  honeymoon:{room:"suite",plan:"cp",guests:2,addons:["decor","late"],msg:"Royal Honeymoon set up — suite, breakfast, décor & late checkout."},
+  family:{room:"family",plan:"cp",guests:4,addons:["pickup"],msg:"Family Weekend set up — Family Residence with breakfast for the gang."},
+  business:{room:"deluxe",plan:"cp",guests:1,addons:["pickup"],msg:"Business Stay set up — Deluxe King with breakfast & pickup."}
+};
+function ensureAddon(id,on){
+  var idx=ADDONS.findIndex(function(a){return a.id===id});
+  if(idx<0)return;
+  if(!!state.addons[id]!==on)$("addons").children[idx].click();
+}
+document.querySelectorAll("[data-pack]").forEach(function(b){
+  b.onclick=function(){
+    var p=PACKS[b.dataset.pack];if(!p)return;
+    if(state.soldOut[p.room]){toast("That room type is sold out — call us and we will sort an alternative.");return}
+    sel.value=p.room;state.guests=p.guests;$("guestsVal").textContent=p.guests;
+    ADDONS.forEach(function(a){ensureAddon(a.id,p.addons.indexOf(a.id)>=0)});
+    setPlan(p.plan);calc();
+    document.getElementById("book").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+    toast(p.msg+" Pick your dates to see the total.");
+  };
+});
+
+/* banquet date, event type + planning checklist */
+(function(){
+  var bd=$("bDate");bd.min=iso(today);bd.value=iso(new Date(today.getTime()+30*864e5));
+  bd.onchange=bCalc;$("bEvent").onchange=bCalc;
+  ["Mehndi function","Haldi ceremony","Baraat welcome","Bridal room","Guest rooms block","Valet parking"].forEach(function(name){
+    var b=document.createElement("button");b.type="button";b.className="addon";b.textContent="+ "+name;
+    b.onclick=function(){
+      var i=bState.extraNames.indexOf(name);
+      if(i>=0)bState.extraNames.splice(i,1);else bState.extraNames.push(name);
+      b.classList.toggle("on",i<0);bCalc();
+      toast(i<0?name+" added to your enquiry.":name+" removed.");
+    };
+    $("bExtras").appendChild(b);
+  });
+  bCalc();
+})();
 
 /* init */
 $("year").textContent=new Date().getFullYear();
